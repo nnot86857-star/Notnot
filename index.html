@@ -294,24 +294,24 @@
 
                     <!-- منوی کشویی انتخاب مدل -->
                     <div id="modelDropdownMenu" class="hidden absolute bottom-full right-0 mb-2 w-60 bg-[#1a2433] border border-[#2d3b50] rounded-2xl shadow-2xl py-1.5 z-30">
-                        <button type="button" data-model="gemini-2.5-flash" data-label="جمنای 2.5 فلش (سریع)" class="model-option w-full text-right px-3.5 py-2.5 text-xs sm:text-sm hover:bg-white/10 flex items-center justify-between transition">
+                        <button type="button" data-model="gemini-3.8-flash" data-label="جمنای 3.8 فلش - پیشنهادی" class="model-option w-full text-right px-3.5 py-2.5 text-xs sm:text-sm hover:bg-white/10 flex items-center justify-between transition">
                             <div>
-                                <div class="font-semibold text-white">Gemini 2.5 Flash</div>
-                                <div class="text-[11px] text-gray-400">سریع، دقیق و مناسب جستجوی وب</div>
+                                <div class="font-semibold text-white">Gemini 3.8 Flash</div>
+                                <div class="text-[11px] text-gray-400">جدیدترین نسخه، سریع و دقیق (پیشنهادی)</div>
                             </div>
                             <span class="check-icon text-blue-400">✓</span>
                         </button>
-                        <button type="button" data-model="gemini-2.5-pro" data-label="جمنای 2.5 پرو (پیشرفته)" class="model-option w-full text-right px-3.5 py-2.5 text-xs sm:text-sm hover:bg-white/10 flex items-center justify-between transition">
+                        <button type="button" data-model="gemini-3.5-flash" data-label="جمنای 3.5 فلش" class="model-option w-full text-right px-3.5 py-2.5 text-xs sm:text-sm hover:bg-white/10 flex items-center justify-between transition">
                             <div>
-                                <div class="font-semibold text-white">Gemini 2.5 Pro</div>
-                                <div class="text-[11px] text-gray-400">تحلیل عمیق، کدنویسی و استدلال</div>
+                                <div class="font-semibold text-white">Gemini 3.5 Flash</div>
+                                <div class="text-[11px] text-gray-400">پاسخ‌دهی سریع و مناسب جستجوی وب</div>
                             </div>
                             <span class="check-icon text-blue-400 hidden">✓</span>
                         </button>
-                        <button type="button" data-model="gemini-2.0-flash" data-label="جمنای 2.0 فلش" class="model-option w-full text-right px-3.5 py-2.5 text-xs sm:text-sm hover:bg-white/10 flex items-center justify-between transition">
+                        <button type="button" data-model="gemini-2.5-flash" data-label="جمنای 2.5 فلش" class="model-option w-full text-right px-3.5 py-2.5 text-xs sm:text-sm hover:bg-white/10 flex items-center justify-between transition">
                             <div>
-                                <div class="font-semibold text-white">Gemini 2.0 Flash</div>
-                                <div class="text-[11px] text-gray-400">پاسخ‌دهی فوق‌سریع و سبک</div>
+                                <div class="font-semibold text-white">Gemini 2.5 Flash</div>
+                                <div class="text-[11px] text-gray-400">نسخه پایدار و سبک</div>
                             </div>
                             <span class="check-icon text-blue-400 hidden">✓</span>
                         </button>
@@ -467,10 +467,19 @@
         // ==========================================
         const DEFAULT_SYSTEM_INSTRUCTION = "تو یک دستیار هوش مصنوعی هوشمند، دقیق و فارسی‌زبان هستی. همیشه به زبان فارسی روان، شفاف و ساختارمند پاسخ بده. وقتی دسترسی به جستجوی اینترنت فعال است، از جدیدترین اطلاعات وب استفاده کن و پاسخ‌های دقیق و به‌روز ارائه بده.";
 
+        // بررسی و اصلاح خودکار مدل‌های قدیمی ذخیره‌شده در مرورگر (Migration)
+        const VALID_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'];
+        const DEFAULT_MODEL = 'gemini-3.8-flash';
+        let savedModel = localStorage.getItem('gemini_selected_model');
+        if (!savedModel || savedModel === 'gemini-2.0-flash' || !VALID_MODELS.includes(savedModel)) {
+            savedModel = DEFAULT_MODEL;
+            localStorage.setItem('gemini_selected_model', DEFAULT_MODEL);
+        }
+
         const state = {
             apiKey: localStorage.getItem('gemini_custom_api_key') || '',
             brandName: localStorage.getItem('gemini_brand_name') || 'هوش مصنوعی جمنای',
-            selectedModel: localStorage.getItem('gemini_selected_model') || 'gemini-2.5-flash',
+            selectedModel: savedModel,
             onlineSearch: localStorage.getItem('gemini_online_search') !== 'false', // پیش‌فرض روشن
             systemInstruction: localStorage.getItem('gemini_system_instruction') || DEFAULT_SYSTEM_INSTRUCTION,
             chats: JSON.parse(localStorage.getItem('gemini_chats_v1') || '[]'),
